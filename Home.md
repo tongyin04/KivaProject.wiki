@@ -27,3 +27,15 @@ Some interesting findings about the data:
 ## Training and Test Data
 
 The dataset of 991,826 postings was divided into a training set (consisting of 70% of the data) and a test set (consisting of 30% of the data). Since the number of unfunded loans was a small number, we took care to divide the number of unfunded loans in proportion to the 70-30 training-test split (this ensured that the funded loans were also divided in the same ratio). To compensate for the class imbalance, we also undersample the common class ('Funded') by x times and oversample the rare class by y times ('Unfunded').
+
+## Prediction Model
+
+We train a logistic regression model using the following features to predict if a loan will be funded or not:
+
+Unfunded ~ Sector + Loan Amount + Repayment Term + Num Tags + Video Present
+
+We have chosen Unfunded to be the response variable since that is the more important and rarer event. An unfunded loan leads to an inefficiency where all the money collected so far is returned to the lenders and the borrower potentially does not get funded (there are a few cases where Kiva's partner organization funds them). 
+
+## Evaluation
+
+There were a few metrics that we considered for evaluating our model. Our first thought was to use Accuracy i.e. the fraction of predictions that our model gets right. The problem with taking this approach is that the accuracy is always high (at around 95%) due to class imbalance. Following that, we are using the ROC Curve to evaluate how well our model performs. At this stage, our model gives a ROC Area under the Curve of 0.71. Our next step is to verify the validity of our metric by varying the features and checking if it leads to corresponding changes in the metric.
